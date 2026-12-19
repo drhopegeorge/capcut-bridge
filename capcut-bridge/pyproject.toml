@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capcut-bridge"
+version = "0.1.0"
+description = "Lets Claude Code build CapCut desktop projects from local media files"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2",
+    "json5>=0.9",
+]
+
+[project.scripts]
+capcut-bridge = "capcut_bridge.server:main"
+
+[tool.setuptools.packages.find]
+include = ["capcut_bridge*"]
+
+[tool.setuptools.package-data]
+"*" = ["**/*"]
